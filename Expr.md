@@ -35,7 +35,15 @@ There are two implementations in the repository, which is selected at the build 
 
 ## Rationales and Examples
 
-### Temporary variable access
+### Frame Property Access
+One example for this is to implement Adaptive Graining (aka [`adg`](https://git.kageru.moe/kageru/adaptivegrain)) with fully customized formula.
+```
+stat = core.std.PlaneStats(src)
+grain = core.grain.Add(core.std.BlankClip(src), var=1)
+adged = core.akarin.Expr([stat,grain], [`x.PlaneStatsAverage y * x +`, ''])  # simple example adapting grain strength to average brightness of the frame
+```
+
+### Temporary Variable Access
 The syntax of this feature is modeled after the [Forth](https://en.wikipedia.org/wiki/Forth_(programming_language)) programming language. And it's not compatible with the [Internal Variable feature](http://avisynth.nl/index.php/Expr#Internal_variables) of AviSynth+'s Expr filter for a reason: I have already settled on `N`, `X` and `Y` and the AVS+ limits variables to A-Z is also too limiting. This implementation does not limit the length of the name, as long as it does not contain space, any valid identifiers can be used.
 
 This feature is not essential in the sense that you can always use `swap` to access temporary variables at the bottom of the stack. But that approach does not scale well: it is hard to add a new variable (potentially all `swap` indices need to be changed) and too hard to read.

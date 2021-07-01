@@ -36,3 +36,11 @@ There are two implementations in the repository, which is selected at the build 
 ## Rationales and Examples
 
 ### Temporary variable access
+The syntax of this feature is modeled after the [Forth](https://en.wikipedia.org/wiki/Forth_(programming_language)) programming language. And it's not compatible with the [Internal Variable feature](http://avisynth.nl/index.php/Expr#Internal_variables) of AviSynth+'s Expr filter for a reason: I have already settled on `N`, `X` and `Y` and the AVS+ limits variables to A-Z is also too limiting. This implementation does not limit the length of the name, as long as it does not contain space, any valid identifiers can be used.
+
+This feature is not essential in the sense that you can always use `swap` to access temporary variables at the bottom of the stack. But that approach does not scale well: it is hard to add a new variable (potentially all `swap` indices need to be changed) and too hard to read.
+
+
+### Relative Pixel Access
+We can easily use the relative pixel access feature to implement custom convolution kernels.
+In fact, benchmark showed that 3x3 convolution implemented this way has performance on par with `std.Convolution`.

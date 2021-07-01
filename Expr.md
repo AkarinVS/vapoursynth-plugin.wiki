@@ -40,7 +40,7 @@ One example for this is to implement Adaptive Graining (aka [`adg`](https://git.
 ```
 stat = core.std.PlaneStats(src)
 grain = core.grain.Add(core.std.BlankClip(src), var=1)
-adged = core.akarin.Expr([stat,grain], [`x.PlaneStatsAverage y * x +`, ''])  # simple example adapting grain strength to average brightness of the frame
+adged = core.akarin.Expr([stat,grain], ['x.PlaneStatsAverage y * x +', ''])  # simple example adapting grain strength to average brightness of the frame
 ```
 
 ### Temporary Variable Access

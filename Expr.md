@@ -18,7 +18,8 @@ Expr
   - `var!` to store the top of the stack to variable `var` and pop it from the stack.
 - Relative Pixel Access: `x[relX,relY]`.
   - -width < relX < width and -height < relY < height
-  - out of bound pixel accesses are clamped to the edge. i.e., `x[relX,relY]` access the pixel at location `[clamp(X+relX,0,width-1),clamp(Y+relY,0,height-1)]`.
+  - by default, out of bound pixel accesses are clamped to the edge. i.e., `x[relX,relY]` access the pixel at location `[clamp(X+relX,0,width-1),clamp(Y+relY,0,height-1)]`.
+  - mirror boundary condition enabled with `boundary=1` or `x[relX,relY]:m`.
 
 
 ## Implementations

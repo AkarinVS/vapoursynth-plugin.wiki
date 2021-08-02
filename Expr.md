@@ -49,7 +49,20 @@ The syntax of this feature is modeled after the [Forth](https://en.wikipedia.org
 
 This feature is not essential in the sense that you can always use `swap` to access temporary variables at the bottom of the stack. But that approach does not scale well: it is hard to add a new variable (potentially all `swap` indices need to be changed) and too hard to read.
 
+A complete example plotting the value of `sin`:
+```python
+import vapoursynth as vs
+core = vs.core
+core.std.BlankClip(format=vs.GRAY8).akarin.Expr(
+    'height 2 / halfh! '  # save half height for later reuse
+    'X width / N 20 / + pi 2 / * '  # compute input to sin, use (X/width + N/20) * pi/2
+    'sin -1 * ' # flip sign of sin
+    'halfh@ * halfh@ + ' # adjust result to height of the clip
+    'round Y = 255 0 ?'  # round to integer and see if it's equal to current Y
+).set_output()
+```
 
 ### Relative Pixel Access
 We can easily use the relative pixel access feature to implement custom convolution kernels.
 In fact, benchmark showed that 3x3 convolution implemented this way has performance on par with `std.Convolution`.
+

@@ -75,3 +75,10 @@ boxfilter3x3 = lambda c: c.akarin.Expr(
 )
 ```
 If you want the edge to wrap around instead of clamping, add `boundary=1` to the `akarin.Expr` call.
+
+Reimplementation of `std.FlipHorizontal` and `std.FlipVertical`:
+```python
+flipH = lambda c: c.akarin.Expr(f'c[-{c.width},0]:m')
+flipV = lambda c: c.akarin.Expr(f'c[0,-{c.height}]', boundary=1)  # either use :m or set boundary=1 for mirrored boundary
+flipHV = lambda c: c.akarin.Expr(f'c[-{c.width},-{c.height}]:m')  # faster than c.std.FlipHorizontal.std.FlipVertical
+```

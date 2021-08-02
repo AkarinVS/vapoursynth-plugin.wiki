@@ -83,5 +83,5 @@ flipV = lambda c: c.akarin.Expr(f'c[0,-{c.height}]', boundary=1)  # either use :
 flipHV = lambda c: c.akarin.Expr(f'c[-{c.width},-{c.height}]:m')  # faster than c.std.FlipHorizontal.std.FlipVertical
 ```
 
-Please note that the relative coordinates `[relX,rely]` must be constant and it has to satisfy:
+Please note that the relative coordinates `[relX,rely]` must be static constants and they have to satisfy:
 `-width <= relX <= width` and `-height <= relY <= height`

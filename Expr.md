@@ -5,7 +5,7 @@ Expr
 
 ## Enhancements
 - New math operators
-  - `sin`, `cos`: due to be added to `std.Expr` version R54 ([PR #693](https://github.com/vapoursynth/vapoursynth/pull/693))
+  - `sin`, `cos`: also present in `std.Expr` version R54 (merged [PR #693](https://github.com/vapoursynth/vapoursynth/pull/693))
   - `%`: fmod operator
   - `trunc`, `round`, `floor`
 - New constant operators
@@ -82,3 +82,6 @@ flipH = lambda c: c.akarin.Expr(f'c[-{c.width},0]:m')
 flipV = lambda c: c.akarin.Expr(f'c[0,-{c.height}]', boundary=1)  # either use :m or set boundary=1 for mirrored boundary
 flipHV = lambda c: c.akarin.Expr(f'c[-{c.width},-{c.height}]:m')  # faster than c.std.FlipHorizontal.std.FlipVertical
 ```
+
+Please note that the relative coordinates `[relX,rely]` must be constant and it has to satisfy:
+`-width <= relX <= width` and `-height <= relY <= height`

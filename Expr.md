@@ -38,7 +38,7 @@ There are two implementations in the repository, which is selected at the build 
 
 ### Frame Property Access
 One example for this is to implement Adaptive Graining (aka [`adg`](https://git.kageru.moe/kageru/adaptivegrain)) with fully customized formula.
-```
+```python
 stat = core.std.PlaneStats(src)
 grain = core.grain.Add(core.std.BlankClip(src), var=1)
 adged = core.akarin.Expr([stat,grain], ['x.PlaneStatsAverage y * x +', ''])  # simple example adapting grain strength to average brightness of the frame
@@ -66,3 +66,12 @@ core.std.BlankClip(format=vs.GRAY8).akarin.Expr(
 We can easily use the relative pixel access feature to implement custom convolution kernels.
 In fact, benchmark showed that 3x3 convolution implemented this way has performance on par with `std.Convolution`.
 
+```python
+boxfilter3x3 = lambda c: c.akarin.Expr(
+    'x[-1,-1] x[-1,0] x[-1,1] + + ' # left column
+    'x[0,-1]  x[0,0]  x[0,1]  + + ' # middle column
+    'x[1,-1]  x[1,0]  x[1,1]  + + ' # right column
+    '+ + 9 /'
+)
+```
+If you want the edge to wrap around instead of clamping, add `boundary=1` to the `akarin.Expr` call.

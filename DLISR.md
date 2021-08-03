@@ -1,0 +1,11 @@
+# DLISR
+
+DLISR (Deep Learning Image Super Resolution) is part of NVidia NGX SDK.
+
+It's a high quality image upscaler (2x/3x/4x), but it's very slow, even on a RTX GPU.
+
+## Limitation and Performance
+Note: `akarin.DLISR` is for RTX series GPU only and it's very slow. e.g. when 2x scaling, we have:
+- On RTX 3070 Ti: 1.2fps for 1080p inputs; 2.66fps for 720p; 7.7fps for 480p.
+- On Tesla T4 (~RTX 2070): 0.34 fps for 1080p inputs; 0.75 fps for 720p; 2.20 fps for 480p.
+- On GTX 1660S: 0.07 fps for 1080p inputs; 0.16 fps for 720p; 0.35fps for 720x480.

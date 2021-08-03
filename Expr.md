@@ -49,7 +49,7 @@ The syntax of this feature is modeled after the [Forth](https://en.wikipedia.org
 
 This feature is not essential in the sense that you can always use `swap` to access temporary variables at the bottom of the stack. But that approach does not scale well: it is hard to add a new variable (potentially all `swap` indices need to be changed) and too hard to read.
 
-A complete example plotting the value of `sin`:
+A complete example plotting the `sin` function:
 ```python
 import vapoursynth as vs
 core = vs.core

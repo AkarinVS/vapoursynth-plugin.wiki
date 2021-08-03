@@ -41,7 +41,8 @@ One example for this is to implement Adaptive Graining (aka [`adg`](https://git.
 ```python
 stat = core.std.PlaneStats(src)
 grain = core.grain.Add(core.std.BlankClip(src), var=1)
-adged = core.akarin.Expr([stat,grain], ['x.PlaneStatsAverage y * x +', ''])  # simple example adapting grain strength to average brightness of the frame
+# simple example adapting grain strength to average brightness of the frame
+adged = core.akarin.Expr([stat,grain], ['x.PlaneStatsAverage y * x +', ''])
 ```
 
 ### Temporary Variable Access
@@ -56,7 +57,7 @@ core = vs.core
 core.std.BlankClip(format=vs.GRAY8).akarin.Expr(
     'height 2 / halfh! '  # save half height for later reuse
     'X width / N 20 / + pi 2 / * '  # compute input to sin, use (X/width + N/20) * pi/2
-    'sin -1 * ' # flip sign of sin
+    'sin -1 * '          # flip sign of sin (in math, we want lower left corner to be the origin, not the upper left corner)
     'halfh@ * halfh@ + ' # adjust result to height of the clip
     'round Y = 255 0 ?'  # round to integer and see if it's equal to current Y
 ).set_output()

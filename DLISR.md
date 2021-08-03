@@ -1,8 +1,10 @@
 # DLISR
 
-DLISR (Deep Learning Image Super Resolution) is part of NVidia NGX SDK.
+DLISR (Deep Learning Image Super Resolution) is part of NVidia [NGX Technology](https://developer.nvidia.com/rtx/ngx) SDK.
 
 It's a high quality image upscaler (2x/3x/4x), but it's very slow, even on a RTX GPU.
+
+`akarin.DLISR(clip clip, [, int scale=2, int device_id=0])`
 
 ## Limitation and Performance
 Note: `akarin.DLISR` is for RTX series GPU only and it's very slow. e.g. when 2x scaling, we have:

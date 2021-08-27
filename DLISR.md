@@ -18,8 +18,9 @@ It's very slow. e.g. when 2x scaling, we have:
 - On Tesla T4 (~RTX 2070): 0.34 fps for 1080p inputs; 0.75 fps for 720p; 2.20 fps for 480p.
 - On GTX 1660S: 0.07 fps for 1080p inputs; 0.16 fps for 720p; 0.35fps for 720x480.
 
-## Known Bug
+## Known Bugs
 
-DLISR does not work well with other GPU filters, if you use DLISR in your script, make sure it's the only GPU filter.
+1. DLISR does not work well with other GPU filters, if you use DLISR in your script, make sure it's the only GPU filter.
 (tracked as [#4](https://github.com/AkarinVS/vapoursynth-plugin/issues/4)).
 Also, as DLISR can easily saturate the entire GPU, if you only have one GPU, using other GPU filters will only slow things down.
+2. DLISR always pick the best GPU to use, so it's impossible to specify a specific GPU device to use, even though there is `device_id` parameter, it does NOT work.

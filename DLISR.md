@@ -1,6 +1,6 @@
 # DLISR
 
-`akarin.DLISR(clip clip, [, int scale=2, int device_id=0])`
+`akarin.DLISR(clip clip, [, int scale=2])`
 
 DLISR (Deep Learning Image Super Resolution) is part of NVidia [NGX Technology](https://developer.nvidia.com/rtx/ngx) SDK.
 

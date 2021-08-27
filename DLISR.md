@@ -12,6 +12,7 @@ Suitable for natural images, CGI and anime style line drawings. For animes, comp
 ## Limitation and Performance
 
 DLISR does not tolerate noisy inputs, so it's only suitable for upscaling clean inputs.
+(Hint: if you use bm3d, use [bm3dcpu](https://github.com/WolframRhodium/VapourSynth-BM3DCUDA), not [bm3dcuda](https://github.com/WolframRhodium/VapourSynth-BM3DCUDA).)
 
 It's very slow. e.g. when 2x scaling, we have:
 - On RTX 3070 Ti: 1.2fps for 1080p inputs; 2.66fps for 720p; 7.7fps for 480p.

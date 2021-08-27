@@ -7,6 +7,7 @@ Expr
 - New math operators
   - `sin`, `cos`: also present in `std.Expr` version R54 (merged [PR #693](https://github.com/vapoursynth/vapoursynth/pull/693))
   - `%`: fmod operator
+  - `clip` and `clamp`: `x 16 235 clip` and `x 16 235 clamp` are both equivalent to `x 16 max 235 min`. `clip` is used by AVS+ Expr filter.
   - `trunc`, `round`, `floor`
 - New constant operators
   - `N` to access the current 0-based frame number
@@ -56,7 +57,7 @@ import vapoursynth as vs
 core = vs.core
 core.std.BlankClip(format=vs.GRAY8).akarin.Expr(
     'height 2 / halfh! '  # save half height for later reuse
-    'X width / N 20 / + pi 2 / * '  # compute input to sin, use (X/width + N/20) * pi/2
+    'X width / N 20 / + pi 2 / * '  # compute input to sin: (X/width + N/20) * pi/2
     'sin -1 * '          # flip sign of sin (in math, we want lower left corner to be the origin, not the upper left corner)
     'halfh@ * halfh@ + ' # adjust result to height of the clip
     'round Y = 255 0 ?'  # round to integer and see if it's equal to current Y
@@ -86,3 +87,4 @@ flipHV = lambda c: c.akarin.Expr(f'x[-{c.width},-{c.height}]:m')  # faster than 
 
 Please note that the relative coordinates `[relX,rely]` must be static constants and they have to satisfy:
 `-width <= relX <= width` and `-height <= relY <= height`
+(the filter will not enforce this constraint, but if it's violated, funny thing might happen.)

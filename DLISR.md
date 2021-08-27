@@ -6,7 +6,7 @@ DLISR (Deep Learning Image Super Resolution) is part of NVidia [NGX Technology](
 
 It's a high quality image upscaler (2x/3x/4x), but it's very slow, even on a RTX GPU.
 
-Suitable for natural images, CGI and anime style line drawings. For animes, compared to the well-known waifu2x, it can preserve the detail textures better, but it does not have anti-alias effects, so the lines might appear jagged after upscaling.
+Suitable for natural images, CGI and anime style line drawings. For anime content, compared to the well-known waifu2x, it can preserve the detail textures better, but it does not have anti-alias effects, so the lines might appear jagged after upscaling. (Hint: merge waifu2x output with DLISR output with a line mask.)
 
 
 ## Limitation and Performance

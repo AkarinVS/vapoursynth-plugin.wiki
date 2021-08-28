@@ -15,3 +15,7 @@ Usage Notes:
 - Setting `num_streams>1` will improve the performance by parallelizing processing of multiple frames on the GPU and will improve performance, as long as your GPU is capable enough to handle it.
 
 This filter requires appropriate [Video Effects library (v0.6 beta)](https://www.nvidia.com/en-us/geforce/broadcasting/broadcast-sdk/resources/) to be installed.
+
+## Usage Hints
+
+1. I've seen reports that `op=0` might produce distorted colors. If that's a concern, you can always input a RGB gray clip by duplicating the Y channel to R/G/B channels. Most of the encoding artefacts are on the Y channel anyway.

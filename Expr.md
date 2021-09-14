@@ -106,6 +106,6 @@ Please note that the relative coordinates `[relX,rely]` must be static constants
 
 ### Additional Examples
 
-See my weird script collections https://github.com/AkarinVS/weird-scripts/tree/master/lexpr.
+See my weird scripts collection https://github.com/AkarinVS/weird-scripts/tree/master/lexpr.
 
 - [Mandelbrot zoomer](https://github.com/AkarinVS/weird-scripts/blob/master/lexpr/mandelbrot-zoom.vpy): translated from [AVS+ Expr Example](http://avisynth.nl/index.php/Expr#Examples), original code and idea on [doom9](https://forum.doom9.org/showthread.php?p=1738391#post1738391). 

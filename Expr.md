@@ -88,3 +88,8 @@ flipHV = lambda c: c.akarin.Expr(f'x[-{c.width},-{c.height}]:m')  # faster than 
 Please note that the relative coordinates `[relX,rely]` must be static constants and they have to satisfy:
 `-width <= relX <= width` and `-height <= relY <= height`
 (the filter will not enforce this constraint, but if it's violated, funny thing might happen.)
+
+
+### Additional Examples
+
+See my weird script collections https://github.com/AkarinVS/weird-scripts/tree/master/lexpr.

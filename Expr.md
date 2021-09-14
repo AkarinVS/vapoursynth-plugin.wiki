@@ -22,7 +22,6 @@ Expr
   - by default, out of bound pixel accesses are clamped to the edge. i.e., `x[relX,relY]` access the pixel at location `[clamp(X+relX,0,width-1),clamp(Y+relY,0,height-1)]`.
   - mirror boundary condition enabled with `boundary=1` or `x[relX,relY]:m`.
 
-
 ## Implementations
 There are two implementations in the repository, which is selected at the build time.
 - legacy version: using the same JIT framework as `std.Expr`
@@ -33,6 +32,18 @@ There are two implementations in the repository, which is selected at the build 
   - Works on more than x86 platforms
   - Supports all enhancements
   - Can handle much larger/complicated expressions than the legacy version.
+
+
+## Translating AVS+ Expr expressions
+| AVS+ Expr |     Meaning        | lexpr |
+|-----------|--------------------|-------|
+| `W`         | read local variable `W` | `W@` |
+| `W@`        | write local variable `W`, without pop | `dup W!` |
+| `W^`        | write local variable `W` | `W!` |
+| `sx` or `sy`  | absolute X / Y     | `X` or `Y` |
+| `sxr` or `syr` | relative X / Y    | `X width /` or `Y height /` |
+| `frameno`    | frame number  | `N` |
+| `^`         | power          | `pow` |
 
 
 ## Rationales and Examples
@@ -94,4 +105,4 @@ Please note that the relative coordinates `[relX,rely]` must be static constants
 
 See my weird script collections https://github.com/AkarinVS/weird-scripts/tree/master/lexpr.
 
-- [Mandelbrot zoomer](https://github.com/AkarinVS/weird-scripts/blob/master/lexpr/mandelbrot-zoom.vpy): translated from [AVS+ Expr Example](http://avisynth.nl/index.php/Expr#Examples), original code and idea on [doom9](https://forum.doom9.org/showthread.php?p=1738391#post1738391).
+- [Mandelbrot zoomer](https://github.com/AkarinVS/weird-scripts/blob/master/lexpr/mandelbrot-zoom.vpy): translated from [AVS+ Expr Example](http://avisynth.nl/index.php/Expr#Examples), original code and idea on [doom9](https://forum.doom9.org/showthread.php?p=1738391#post1738391). 

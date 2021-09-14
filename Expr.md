@@ -57,6 +57,9 @@ grain = core.grain.Add(core.std.BlankClip(src), var=1)
 adged = core.akarin.Expr([stat,grain], ['x.PlaneStatsAverage y * x +', ''])
 ```
 
+It could be used to optimize some uses of `std.FrameEval` that needs to access the frame statistics, for example:
+https://github.com/AmusementClub/mvsfunc/blob/0b2c6a84de789d9483762fa88a813680f151980c/mvsfunc.py#L1293-L1301
+
 ### Temporary Variable Access
 The syntax of this feature is modeled after the [Forth](https://en.wikipedia.org/wiki/Forth_(programming_language)) programming language. And it's not compatible with the [Internal Variable feature](http://avisynth.nl/index.php/Expr#Internal_variables) of AviSynth+'s Expr filter for a reason: I have already settled on `N`, `X` and `Y` and the AVS+ limits variables to A-Z only, which is also too limiting (I regard the use of variable names as a form documentation, so longer names definitely help.) This implementation does not limit the length of the name, as long as it does not contain space, any identifiers can be used (in fact, you can use `a+b` as identifier.)
 

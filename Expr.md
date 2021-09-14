@@ -16,7 +16,7 @@ Expr
   - Frame property access: use `x.PropertyName` to access clip x's frame property `PropertyName`.
 - Temporary variables: these variable does not preserve across pixels though, as limited by the SIMD nature of the implementation.
   - `var@` to load a local variable onto stack.
-  - `var!` to store the top of the stack to variable `var` and pop it from the stack.
+  - `var!` to store the top of the stack to variable `var` and pop it from the stack. (Equivalent to [AVS+](http://avisynth.nl/index.php/Expr#Internal_variables)'s `A^`, or `A@ pop`)
 - Relative Pixel Access: `x[relX,relY]`.
   - -width < relX < width and -height < relY < height
   - by default, out of bound pixel accesses are clamped to the edge. i.e., `x[relX,relY]` access the pixel at location `[clamp(X+relX,0,width-1),clamp(Y+relY,0,height-1)]`.

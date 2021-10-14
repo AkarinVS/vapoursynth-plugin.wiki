@@ -115,10 +115,10 @@ core.akarin.Expr(c,
         'x[-1,-1] x[0,-1] x[1,-1] ' # previous row
         'x[-1,0]          x[1,0] '  # current row
         'x[-1,1]  x[0,1]  x[1,1] '  # next row
-        'sort8 '  # sort the top 8 items
-        'min! '   # the top is the minimum value
-        'swap6 max! ' # the last is the maximum value, but note that min! already removes the top
-        'drop6 '      # removes the rest 6 items
+        'sort8 '  # sort the top 8 items, now the stack becomes (bot) 7 6 5 4 3 2 1 0 (top)
+        'swap7 '  # get the maximum value to the top. 6 5 4 3 2 1 0 7
+        'max! min! ' # store the max and min values (and pop them off stack)
+        'drop6 '     # removes the rest 6 items
         'x min@ max@ clamp'  # clamp the current pixel to be within the range [min, max]
 ).set_output(1)
 ```

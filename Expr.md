@@ -122,6 +122,7 @@ core.akarin.Expr(c,
         'x min@ max@ clamp'  # clamp the current pixel to be within the range [min, max]
 ).set_output(1)
 ```
+Besides allowing arbitrary stencil, this implementation also supports int24/int32 and float32 pixel types.
 
 ### Additional Examples
 

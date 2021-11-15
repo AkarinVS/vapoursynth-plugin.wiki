@@ -42,4 +42,4 @@ Then you can sort the output file `cambi.log` based on the 2nd column (i.e. `sor
 
 ## Additional Notes
 
-The cambi algorithm is very sensitive to dithering in the input, and it has a very rudimentary 2x2 lowpass dedither filter builtin if the input is 8-bit. However, if the output c-score map looks very much like a dither pattern, you should perform dedither first and apply Cambi on the 10-bit dedithered clip instead.
+The cambi algorithm is very sensitive to dithering in the input, and it has a very rudimentary 2x2 lowpass dedither filter built-in if the input is 8-bit (it won't apply dedither to 10-bit inputs). However, if the output c-score map looks very much like a dither pattern, you should perform dedither first and apply Cambi to the 10-bit dedithered clip instead.

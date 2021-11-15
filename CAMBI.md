@@ -13,7 +13,8 @@ Computes the CAMBI banding score as `CAMBI` frame property. Unlike [VapourSynth-
 
 ## Example usage
 ```python
-cambi = src8.akarin.Cambi(scores=True)
+src = core.lsmas.LWLibavSource(filename)  # 8-bit or 10-bit YUV/Gray video supported
+cambi = src.akarin.Cambi(scores=True)     # scores=True makes it output per-scale c-score maps in addition to the per-frame CAMBI score
 cambi.text.FrameProps("CAMBI").set_output(10)
 for i in range(5):
     scale = cambi.std.PropToClip('CAMBI_SCALE%d' % i)

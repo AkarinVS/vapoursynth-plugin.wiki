@@ -18,7 +18,7 @@ cambi = src.akarin.Cambi(scores=True)     # scores=True makes it output per-scal
 cambi.text.FrameProps("CAMBI").set_output(10)
 for i in range(5):
     scale = cambi.std.PropToClip('CAMBI_SCALE%d' % i)
-    scale.set_output(10+i)
+    scale.set_output(11+i)
 ```
 Scale i c-score will be a GRAYS clip with width = src8.width / 2<sup>i</sup>, and similarly for height.
 

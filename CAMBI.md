@@ -23,3 +23,18 @@ for i in range(5):
 Scale i c-score will be a GRAYS clip with width = src8.width / 2<sup>i</sup>, and similarly for height.
 
 scale-1 is probably best used as a banding artefact mask.
+
+## Batch processing
+In case you do want to batch process the whole clip and find the top CAMBI score frames, you can use this `cambi.vpy` script:
+```python
+from vapoursynch import core
+log_file = 'cambi.log'
+cambi = core.lsmas.LWLibavSource(filename).akarin.Cambi() # no need to set scores=True here.
+def append_cambi(n, f): 
+    with open(log_file, 'a') as f:
+        f.write('%d %.4f' % (n, f.props['CAMBI']))
+    return cambi
+core.std.FrameEval(cambi, append_cambi, cambi).set_output(0)
+```
+And then run the script with `vspipe -p cambi.vpy -a filename=INPUT.m2ts .`.
+Then you can sort the output file `cambi.log` based on the 2nd column (i.e. `sort -nr -k2,2 cambi.log` if you are using Unix sort.) The first column will be the corresponding frame number.

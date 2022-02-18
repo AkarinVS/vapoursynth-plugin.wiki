@@ -32,7 +32,7 @@ log_file = 'cambi.log'
 cambi = core.lsmas.LWLibavSource(filename).akarin.Cambi() # no need to set scores=True here.
 def append_cambi(n, f): 
     with open(log_file, 'a') as fo:
-        fo.write('%d %.4f' % (n, f.props['CAMBI']))
+        fo.write('%d %.4f\n' % (n, f.props['CAMBI']))
     return cambi
 core.std.FrameEval(cambi, append_cambi, cambi).set_output()
 ```
